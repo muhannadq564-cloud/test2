@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التحقق الثنائي</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top left, #22c55e, transparent 32%),
+        linear-gradient(135deg, #0f172a, #1e293b);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.12);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 24px;
+      padding: 35px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      color: white;
+      text-align: center;
+    }
+
+    .icon {
+      width: 70px;
+      height: 70px;
+      margin: 0 auto 20px;
+      border-radius: 22px;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 32px;
+      box-shadow: 0 12px 28px rgba(34, 197, 94, 0.4);
+    }
+
+    h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      margin: 10px 0 8px;
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .email-text {
+      color: #38bdf8;
+      font-size: 14px;
+      margin-bottom: 28px;
+      word-break: break-all;
+    }
+
+    .code-input {
+      margin-bottom: 24px;
+    }
+
+    .code-input input {
+      width: 100%;
+      padding: 16px;
+      text-align: center;
+      font-size: 24px;
+      font-weight: bold;
+      letter-spacing: 6px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      outline: none;
+      background: rgba(15, 23, 42, 0.65);
+      color: white;
+      transition: 0.3s;
+    }
+
+    .code-input input:focus {
+      border-color: #4ade80;
+      box-shadow: 0 0 0 4px rgba(74, 222, 128, 0.15);
+    }
+
+    button {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #4ade80, #16a34a);
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.35);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 35px rgba(34, 197, 94, 0.5);
+    }
+
+    .message {
+      margin-top: 16px;
+      font-size: 14px;
+      color: #f87171;
+    }
+
+    .links {
+      margin-top: 24px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      font-size: 14px;
+    }
+
+    .links a {
+      color: #38bdf8;
+      text-decoration: none;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="card">
+      <div class="icon">✉️</div>
+
+      <h2>التحقق الثنائي</h2>
+
+      <p class="subtitle">
+        أدخل رمز التحقق المكوّن من 6 أرقام
+      </p>
+
+      <div class="email-text">{{ email }}</div>
+
+      <form action="/verify" method="POST">
+  <div class="code-input">
+    <input type="text" name="code" maxlength="6" inputmode="numeric" placeholder="------" required />
+  </div>
+
+  <button type="submit">تأكيد الرمز</button>
+
+  {% if message %}
+    <p class="message">{{ message }}</p>
+  {% endif %}
+</form>
+
+      <div class="links">
+        <a href="/">الرجوع لتسجيل الدخول</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
