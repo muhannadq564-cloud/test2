@@ -38,7 +38,7 @@ def create_users_table():
 def send_verification_email(to_email, code):
     msg = EmailMessage()
     msg["Subject"] = "رمز التحقق الثنائي"
-    msg["From"] = SENDER_EMAIL
+   msg["From"] = f"test <{SENDER_EMAIL}>"
     msg["To"] = to_email
 
     msg.set_content(f"""
